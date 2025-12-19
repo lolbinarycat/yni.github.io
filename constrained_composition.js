@@ -62,7 +62,7 @@ function generateCompositions(deck, handSize) {
     return {"compositions": results, "counts": resultsCount, "denominator": denominator, "cards_in_deck":cardsInDeck, "deck": deck}
 }
 
-function matchToHighestTier(compositionHash, tierArray) {
+function matchToHighestTier(compositionHash, tierArray, attemptCount = 1) {
     // assume tierArray starts with the most important patterns first
     function isArraySubset(smallerArray, biggerArray) {
         if (smallerArray.length != biggerArray.length) {
@@ -93,7 +93,7 @@ function matchToHighestTier(compositionHash, tierArray) {
     var tierProbabilities = {};
     var countSum = 0;
     for (let i = 0; i < numberOfTiers; i++) {
-        tierProbabilities[numberOfTiers - i] = tierCounts[i] / denominator;
+        tierProbabilities[numberOfTiers - i] = 1 - (1 - tierCounts[i] / denominator)**attemptCount;
         countSum += tierCounts[i];
     }
     if (countSum < denominator) {

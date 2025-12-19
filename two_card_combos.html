@@ -32,7 +32,9 @@
       <input type="button" value="Update Probability" onclick="calculateTierProbabilities()">  
     </form>
         <p>Cards in Deck (this should be at least 40): <b id="card_count_total"></b></p>
-    <p>Total Changes in Card Count (this should be 0): <b id="delta_total"></b></p>
+	<p>Total Changes in Card Count (this should be 0): <b id="delta_total"></b></p>
+	<p>Cards in Hand: <input type="number" min=1 value=5 id="hand_size"/></p>
+	<p>Number of hands to look at: <input type="number" min=1 value=1 id="hand_count"/></p>
     <div class="deck_list">
       Card Name, Card Count, +/- Card Count
       <form class="card">

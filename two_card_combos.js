@@ -133,6 +133,8 @@ function calculateTierProbabilities() {
   var tierArray = generateTiers();
   var cardCountQuery = document.querySelectorAll(".card_count");
   var cardCountQueryDelta = document.querySelectorAll(".card_count_delta");
+  var handSize = parseInt(document.getElementById("hand_size").value);
+  var handCount = parseInt(document.getElementById("hand_count").value);
   var numCards = cardCountQuery.length;
   var deck = [];
   var deckDelta = [];
@@ -140,10 +142,10 @@ function calculateTierProbabilities() {
    deck.push(parseInt(cardCountQuery[r].value));
    deckDelta.push(parseInt(cardCountQuery[r].value) + parseInt(cardCountQueryDelta[r].value));
   }
-  var composition = generateCompositions(deck, 5);
-  var output = matchToHighestTier(composition, tierArray);
-  var compositionDelta = generateCompositions(deckDelta, 5);
-  var outputDelta = matchToHighestTier(compositionDelta, tierArray);
+  var composition = generateCompositions(deck, handSize);
+  var output = matchToHighestTier(composition, tierArray, handCount);
+  var compositionDelta = generateCompositions(deckDelta, handSize);
+  var outputDelta = matchToHighestTier(compositionDelta, tierArray, handCount);
   var differenceDistribution = compareDistribution(output, outputDelta);
   updateProbabilityGraph(output, "barGraphOutput");
   updateProbabilityTable(output, "probabilityTableOutput");
